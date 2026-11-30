@@ -13,18 +13,31 @@ coffee = Coffee.toPandas()
 
 # COMMAND ----------
 
-# DBTITLE 1,CHECKING FOR NULL VALUES
-coffee.isnull()
+coffee.shape
 
 # COMMAND ----------
 
-# DBTITLE 1,Checking the column data type
-coffee.dtypes
+# DBTITLE 1,Checking the data
+coffee.head(5)
+
+# COMMAND ----------
+
+# DBTITLE 1,CHECKING FOR NULL VALUES
+coffee.isnull().sum()
+
+# COMMAND ----------
+
+coffee.duplicated().sum()
+
+# COMMAND ----------
+
+coffee.info()
 
 # COMMAND ----------
 
 # DBTITLE 1,Changing the data type of unit price from string to float
-coffee.astype({"unit_price": float})
+coffee=coffee.astype({"unit_price": float})
+
 
 # COMMAND ----------
 
@@ -35,7 +48,7 @@ display(coffee['Total sale'])
 # COMMAND ----------
 
 coffee['Total sale']=coffee['unit_price']*coffee['transaction_qty']
-coffee.dtypes
+
 
 # COMMAND ----------
 
@@ -48,6 +61,7 @@ coffee = coffee.astype({"Total sale": float})
 # DBTITLE 1,checking store performance
 coffee.groupby('store_location')['Total sale'].sum()
 
+
 # COMMAND ----------
 
 # DBTITLE 1,checking product category performance
@@ -57,6 +71,23 @@ coffee.groupby('product_category')['Total sale'].sum()
 
 # DBTITLE 1,checking product type
 coffee.groupby('product_type')['Total sale'].sum()
+
+# COMMAND ----------
+
+# DBTITLE 1,Extracting the day name from tran_date
+coffee['day_name']=coffee['transaction_date'].dt.day_name()
+day_order=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']
+coffee.groupby('day_name')['Total sale'].sum().reindex(day_order)
+
+
+# COMMAND ----------
+
+# DBTITLE 1,Extracting the month name from tran_ date
+coffee['transaction_date'].dt.month_name()
+
+# COMMAND ----------
+
+
 
 # COMMAND ----------
 
