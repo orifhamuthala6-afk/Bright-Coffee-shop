@@ -5,6 +5,7 @@
 # ///
 import pandas as pd
 import numpy as np
+import matplotlib.pyplot as plt
 Coffee = spark.table("`brightcoffe`.`brightcoff`.`1782394740697_bright_coffee_shop_sales_3`")
 coffee = Coffee.toPandas()
 
@@ -87,8 +88,15 @@ coffee['transaction_date'].dt.month_name()
 
 # COMMAND ----------
 
-
+coffee.describe()
 
 # COMMAND ----------
 
-coffee.describe()
+Total_sale_by_store=coffee.groupby('store_location')['Total sale'].sum()
+Total_sale_by_store.plot(kind='pie',
+autopct='%.1f%%',
+colors=['#6F4E37','#C4A484','#FFDB58']
+)
+plt.title('Total sale by store location')
+plt.xlabel('store_location')
+plt.ylabel('')
