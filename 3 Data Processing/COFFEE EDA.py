@@ -92,6 +92,10 @@ coffee.describe()
 
 # COMMAND ----------
 
+import pandas as pd
+import matplotlib.pyplot as plt
+coffee = spark.table("`brightcoffe`.`brightcoff`.`1782394740697_bright_coffee_shop_sales_3`").toPandas()
+coffee['Total sale'] = coffee['unit_price'].astype(float) * coffee['transaction_qty']
 Total_sale_by_store=coffee.groupby('store_location')['Total sale'].sum()
 Total_sale_by_store.plot(kind='pie',
 autopct='%.1f%%',
@@ -100,3 +104,17 @@ colors=['#6F4E37','#C4A484','#FFDB58']
 plt.title('Total sale by store location')
 plt.xlabel('store_location')
 plt.ylabel('')
+
+
+
+# COMMAND ----------
+
+coffee['day_name']=coffee['transaction_date'].dt.day_name()
+day_order=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']
+Total_sale_by_day_of_week=coffee.groupby('day_name')['Total sale'].sum().reindex(day_order)
+Total_sale_by_day_of_week.plot(kind='line',color='#6F4E37'
+)
+plt.title('Total sale by day of week')
+plt.xlabel('day_order')
+plt.ylabel('Total sale')                              
+ 
