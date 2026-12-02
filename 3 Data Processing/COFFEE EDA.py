@@ -71,7 +71,7 @@ coffee.groupby('product_category')['Total sale'].sum()
 # COMMAND ----------
 
 # DBTITLE 1,checking product type
-coffee.groupby('product_type')['Total sale'].sum()
+coffee.groupby('product_type',)['Total sale'].sum()
 
 # COMMAND ----------
 
@@ -84,7 +84,10 @@ coffee.groupby('day_name')['Total sale'].sum().reindex(day_order)
 # COMMAND ----------
 
 # DBTITLE 1,Extracting the month name from tran_ date
-coffee['transaction_date'].dt.month_name()
+coffee['month_name'] = coffee['transaction_date'].dt.month_name()
+month_order=['January','February','March','April','May','June']
+coffee.groupby('month_name')['Total sale'].sum().reindex(month_order)
+
 
 # COMMAND ----------
 
@@ -118,3 +121,24 @@ plt.title('Total sale by day of week')
 plt.xlabel('day_order')
 plt.ylabel('Total sale')                              
  
+
+# COMMAND ----------
+
+coffee['month_name'] = coffee['transaction_date'].dt.month_name()
+month_order=['January','February','March','April','May','June']
+Total_sale_by_month = coffee.groupby('month_name')['Total sale'].sum().reindex(month_order)
+Total_sale_by_month.plot(kind='bar',color='#6F4E37'
+)
+plt.title('Total sale by day of month')
+plt.xlabel('month_order')
+plt.ylabel('Total sale')                              
+ 
+
+# COMMAND ----------
+
+Total_sale_by_product_category = coffee.groupby('product_category')['Total sale'].sum()
+Total_sale_by_product_category.plot(kind='bar',color='#6F4E37'
+)
+plt.title('Total sale by product category')
+plt.xlabel('product_category')
+plt.ylabel('Total sale') 
